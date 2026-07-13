@@ -269,6 +269,26 @@
   var state = null;
   var storyIndex = 0;
   var chapterAnsweredWrongOnce = false;
+  var justCompletedIndex = -1;
+  var lastStageName = null;
+
+  var CONFETTI_COLORS = ["#7c5cff", "#ff6fa8", "#f4b93e", "#1fa971", "#5b3ff2"];
+
+  function spawnConfetti(count) {
+    var layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    for (var i = 0; i < count; i++) {
+      var piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = Math.random() * 100 + "%";
+      piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+      piece.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+      piece.style.animationDelay = (Math.random() * 0.4) + "s";
+      layer.appendChild(piece);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { layer.remove(); }, 4000);
+  }
 
   function defaultState(name) {
     return {
@@ -326,14 +346,24 @@
     el["stars-count"].textContent = String(state.stars);
     el["xp-bar-fill"].style.width = Math.round((state.stars / chapters.length) * 100) + "%";
 
+    if (lastStageName !== null && lastStageName !== stage.name) {
+      el["avatar-emoji"].classList.remove("levelup");
+      void el["avatar-emoji"].offsetWidth;
+      el["avatar-emoji"].classList.add("levelup");
+      spawnConfetti(50);
+    }
+    lastStageName = stage.name;
+
     el["chapter-dots"].innerHTML = "";
     chapters.forEach(function (ch, i) {
       var li = document.createElement("li");
       li.textContent = String(i + 1);
       if (state.completed[i]) li.classList.add("done");
       if (i === state.currentChapter) li.classList.add("current");
+      if (i === justCompletedIndex) li.classList.add("just-done");
       el["chapter-dots"].appendChild(li);
     });
+    justCompletedIndex = -1;
   }
 
   function renderTitleScreen() {
@@ -409,11 +439,21 @@
     el["quiz-feedback"].className = "quiz-feedback";
     el["btn-next-chapter"].classList.add("hidden");
 
+    var letters = ["A", "B", "C", "D"];
     el["quiz-options"].innerHTML = "";
     chapter.quiz.options.forEach(function (opt, i) {
       var btn = document.createElement("button");
       btn.className = "quiz-option";
-      btn.textContent = opt.text;
+
+      var letterSpan = document.createElement("span");
+      letterSpan.className = "option-letter";
+      letterSpan.textContent = letters[i] || String(i + 1);
+
+      var textSpan = document.createElement("span");
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
       btn.addEventListener("click", function () { handleAnswer(i, btn); });
       el["quiz-options"].appendChild(btn);
     });
@@ -435,6 +475,7 @@
         state.completed[state.currentChapter] = true;
         state.stars += 1;
         if (!chapterAnsweredWrongOnce) state.perfectChapters += 1;
+        justCompletedIndex = state.currentChapter;
         saveState();
       }
       renderAvatarPanel();
@@ -465,6 +506,7 @@
     el["end-avatar-emoji"].textContent = stage.emoji;
     el["end-title"].textContent = state.avatarName + "(이)가 " + stage.name + "가 되었어요!";
     el["end-subtitle"].textContent = "7개의 챕터를 모두 마치고 AI의 기초를 배웠어요.";
+    spawnConfetti(120);
 
     if (state.perfectChapters === chapters.length) {
       el["end-badge"].classList.remove("hidden");
