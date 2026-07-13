@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>나의 AI 친구 - AI 배우기 아바타 게임</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <span class="topbar-logo">🤖</span>
+    <span class="topbar-title">나의 AI 친구</span>
+  </header>
+
+  <main>
+    <!-- 타이틀 화면 -->
+    <section id="screen-title" class="screen active">
+      <div class="card intro-card">
+        <div class="big-emoji">🥚✨</div>
+        <h1>나의 AI 친구</h1>
+        <p class="subtitle">알 속에 잠든 아바타를 깨우고,<br>함께 AI에 대해 배워봐요!</p>
+
+        <div class="field">
+          <label for="avatar-name-input">아바타의 이름을 지어주세요</label>
+          <input id="avatar-name-input" type="text" maxlength="10" placeholder="예: 피코" />
+        </div>
+
+        <button id="btn-start-new" class="btn btn-primary">새로 모험 시작하기</button>
+        <button id="btn-continue" class="btn btn-secondary hidden">이어서 하기</button>
+
+        <p class="hint">총 7개의 챕터에서 AI, 머신러닝, 딥러닝, 데이터, 프롬프트, 챗봇, AI 윤리를 배워요.</p>
+      </div>
+    </section>
+
+    <!-- 게임 화면 -->
+    <section id="screen-game" class="screen">
+      <div class="game-layout">
+
+        <aside class="avatar-panel card">
+          <div class="avatar-emoji" id="avatar-emoji">🥚</div>
+          <div class="avatar-name" id="avatar-name-display">피코</div>
+          <div class="avatar-stage" id="avatar-stage-name">알</div>
+          <div class="xp-bar">
+            <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          </div>
+          <div class="xp-label"><span id="stars-count">0</span> / 7 챕터 완료</div>
+
+          <ol class="chapter-dots" id="chapter-dots"></ol>
+        </aside>
+
+        <section class="main-panel">
+          <div class="card chapter-card">
+            <div class="chapter-header">
+              <span class="chapter-index" id="chapter-index">챕터 1</span>
+              <h2 id="chapter-title">AI란 무엇인가?</h2>
+            </div>
+
+            <!-- 스토리 파트 -->
+            <div id="story-panel" class="panel-block">
+              <div class="dialogue-box">
+                <div class="mentor-avatar">🧑‍🏫</div>
+                <p id="story-text" class="dialogue-text"></p>
+              </div>
+              <div class="actions">
+                <button id="btn-story-next" class="btn btn-primary">다음</button>
+              </div>
+            </div>
+
+            <!-- 퀴즈 파트 -->
+            <div id="quiz-panel" class="panel-block hidden">
+              <p class="quiz-question" id="quiz-question"></p>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-feedback" id="quiz-feedback"></div>
+              <div class="actions">
+                <button id="btn-next-chapter" class="btn btn-primary hidden">다음 챕터로</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- 엔딩 화면 -->
+    <section id="screen-end" class="screen">
+      <div class="card intro-card">
+        <div class="big-emoji" id="end-avatar-emoji">🌟🤖</div>
+        <h1 id="end-title">축하해요!</h1>
+        <p class="subtitle" id="end-subtitle">아바타가 AI 마스터가 되었어요!</p>
+
+        <div id="end-badge" class="badge hidden">🏅 완벽 학습자: 모든 퀴즈를 한 번에 맞췄어요!</div>
+
+        <div class="summary-list">
+          <h3>이번 모험에서 배운 것들</h3>
+          <ul id="summary-items"></ul>
+        </div>
+
+        <button id="btn-restart" class="btn btn-primary">처음부터 다시 하기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">AI 입문자를 위한 교육용 미니 게임 · 학습 목적으로 제작되었습니다</footer>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
